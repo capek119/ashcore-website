@@ -25,7 +25,7 @@ for(const lang of ['en','ms'])test('Sends '+lang+' enquiry to Gmail only',async(
  const r=await handler(makeRequest({...input,lang}),bind);
  assert.deepEqual(await r.json(),{received:true});
  assert.equal(calls.length,1);
- assert.equal(calls[0].to,'ahmadsayfiqhamzi.ml@gmail.com');
+ assert.equal(calls[0].to,'ahmadsyafiqhamzi.ml@gmail.com');
  assert.equal(calls[0].replyTo,input.email);
  assert.match(calls[0].text,/Sample Enterprise/);
  assert.match(calls[0].text,new RegExp('Language: '+lang));
