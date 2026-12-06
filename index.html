@@ -40,7 +40,7 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 .quote-contact{align-self:center;background:white;border:1px solid #E8E8E6;border-radius:14px;padding:20px;min-width:0}.quote-contact h3{font-size:20px;margin:0 0 8px}.quote-contact .actions{margin:16px 0 12px}.quote-tip{font-size:13px;margin:0}</style>
 </head>
 <body>
-<div class="lang-strip"><div class="wrap"><span id="locale-label">MALAYSIA · ACCOUNTING SERVICES</span><div class="languages" role="group" aria-label="Language / Bahasa"><button type="button" data-lang-switch="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang-switch="ms" lang="ms" aria-pressed="false">Bahasa Melayu</button></div></div></div>
+<div class="lang-strip"><div class="wrap"><span id="locale-label">MALAYSIA</span><div class="languages" role="group" aria-label="Language / Bahasa"><button type="button" data-lang-switch="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang-switch="ms" lang="ms" aria-pressed="false">Bahasa Melayu</button></div></div></div>
 <div id="site-content">
 <header class="wrap top" id="top">
 <a href="#top" class="brand" aria-label="Ashcore home"><svg class="logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +164,7 @@ const content=document.getElementById('site-content');
 const english=content.innerHTML;
 const malay=document.getElementById('malay-content').innerHTML;
 const selector=document.querySelectorAll('[data-lang-switch]');
-const copy={en:{lang:'en-MY',label:'MALAYSIA · ACCOUNTING SERVICES',title:'Ashcore | Monthly reporting for Malaysian Enterprises & Sdn Bhd',body:english},ms:{lang:'ms-MY',label:'MALAYSIA · PERKHIDMATAN PERAKAUNAN',title:'Ashcore | Laporan pengurusan bulanan untuk Enterprise dan Sdn Bhd',body:malay}};
+const copy={en:{lang:'en-MY',label:'MALAYSIA',title:'Ashcore | Monthly reporting for Malaysian Enterprises & Sdn Bhd',body:english},ms:{lang:'ms-MY',label:'MALAYSIA',title:'Ashcore | Laporan pengurusan bulanan untuk Enterprise dan Sdn Bhd',body:malay}};
 let language='en';
 function setQuoteEmail(){
   const link=content.querySelector('[data-email-subject]');
