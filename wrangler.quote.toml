@@ -18,5 +18,5 @@ enabled = false
 
 [[send_email]]
 name = "QUOTE_MAIL"
-destination_address = "ahmadsayfiqhamzi.ml@gmail.com"
+destination_address = "ahmadsyafiqhamzi.ml@gmail.com"
 allowed_sender_addresses = ["quotes@notify.ashcore.my"]
