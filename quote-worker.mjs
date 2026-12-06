@@ -5,10 +5,7 @@ const scope = {monthly:'Monthly reporting',catchup:'Catch-up work',yearend:'Year
 const owns = (obj,key) => Object.hasOwn(obj,key);
 const send = (body, status=200) => Response.json(body,{status,headers:{'cache-control':'no-store','x-content-type-options':'nosniff'}});
 const eok = /^(?=.{3,160}$)[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z]{2,63}$/i;
-export const receipts = {
-  en: {subject:'We received your quote enquiry | Ashcore', text:'Hello,\n\nThank you for contacting Ashcore. We’ve received your quote enquiry and will be in touch to discuss what your business needs.\n\nKind regards,\nThe Ashcore team'},
-  ms: {subject:'Pertanyaan sebut harga anda telah diterima | Ashcore', text:'Salam sejahtera,\n\nTerima kasih kerana menghubungi Ashcore. Kami telah menerima pertanyaan anda dan akan menghubungi anda untuk membincangkan keperluan perniagaan anda.\n\nSalam hormat,\nPasukan Ashcore'}
-};
+const locales = new Set(['en','ms']);
 async function boundedJson(req){
   const reader=req.body.getReader();
   let size=0, str='';
@@ -28,7 +25,7 @@ export function makeHandler(call=fetch){
     if(req.method!=='POST')return send({error:'method'},405);
     if(req.headers.get('origin')!==ORIGIN)return send({error:'origin'},403);
     if(!req.headers.get('content-type')?.match(/^application\/json(?:\s*;|$)/i))return send({error:'format'},415);
-    if(!env?.QUOTE_LIMIT||!env.TURNSTILE_SECRET||!env.RESEND_API_KEY||!env.QUOTE_FROM)return send({error:'unavailable'},503);
+    if(!env?.QUOTE_LIMIT||!env.TURNSTILE_SECRET||typeof env.QUOTE_MAIL?.send!=='function'||!env.QUOTE_FROM)return send({error:'unavailable'},503);
     const ip=req.headers.get('cf-connecting-ip');
     if(!ip)return send({error:'unavailable'},503);
     try{
@@ -41,7 +38,7 @@ export function makeHandler(call=fetch){
       const business=field('business'), email=field('email').toLowerCase(), lang=field('lang'), id=field('id');
       const entity=field('entity'), service=field('service'), details=field('details'), token=field('token');
       if(!business||business.length>100||/[\r\n\x00-\x1f]/.test(business)||!eok.test(email)||email.includes('..')||
-        !owns(type,entity)||!owns(scope,service)||!owns(receipts,lang)||details.length>600||
+        !owns(type,entity)||!owns(scope,service)||!locales.has(lang)||details.length>600||
         !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(id)||
         !token||token.length>2048||field('companyWebsite'))return send({error:'invalid'},400);
       const v=await call('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
@@ -50,21 +47,13 @@ export function makeHandler(call=fetch){
       if(!v.ok)return send({error:'unavailable'},503);
       const check=await v.json();
       if(!check.success||check.hostname!=='ashcore.my'||check.action!=='quote')return send({error:'challenge'},400);
-      const notify=async (key,payload)=>{
-        const r=await call('https://api.resend.com/emails',{
-          method:'POST',headers:{'authorization':'Bearer '+env.RESEND_API_KEY,'content-type':'application/json','idempotency-key':'ashcore-quote/'+key+'/'+id},
-          body:JSON.stringify({from:env.QUOTE_FROM,...payload}),signal:AbortSignal.timeout(6500)
-        });
-        return r.ok && Boolean((await r.json()).id);
-      };
-      const team=await notify('team',{
-        to:[enquiries], reply_to:email, subject:'New quote enquiry | Ashcore',
+      const allowed = await env.QUOTE_MAIL.send({
+        from:{email:env.QUOTE_FROM,name:'Ashcore'},
+        to:enquiries, replyTo:email, subject:'New quote enquiry | Ashcore',
         text:['Business: '+business,'Email: '+email,'Type: '+type[entity],'Service: '+scope[service],'Language: '+lang,'Reference: '+id,'','Details:',details||'Not provided'].join('\n')
       });
-      if(!team)return send({error:'unavailable'},503);
-      let confirmation=false;
-      try{confirmation=await notify('customer',{...receipts[lang],to:[email],reply_to:enquiries});}catch{}
-      return send({received:true,confirmation});
+      if(!allowed?.messageId)return send({error:'unavailable'},503);
+      return send({received:true});
     }catch{
       return send({error:'unavailable'},503);
     }
