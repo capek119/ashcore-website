@@ -38,13 +38,18 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 
 .site-footer{background:#1A1A1A;border-top:3px solid #FF6B35;padding:25px 0 15px}.site-footer .wrap{display:block}.footer-main,.footer-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.footer-main{padding-bottom:18px}.footer-main p{font-size:14px;color:#eee}.footer-wordmark{display:inline-flex;gap:8px;align-items:center;font-size:23px;font-weight:750;letter-spacing:-.02em}.footer-wordmark em{color:#FF6B35;font-style:normal}.footer-meta{padding-top:12px;border-top:1px solid #505050;color:#ddd;font-size:11px}.version-stamp{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #555;border-radius:5px;color:#eee;letter-spacing:.04em}.version-stamp b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF6B35}
 .quote-contact{align-self:center;background:white;border:1px solid #E8E8E6;border-radius:14px;padding:20px;min-width:0}.quote-contact h3{font-size:20px;margin:0 0 8px}.quote-contact .actions{margin:16px 0 12px}.quote-tip{font-size:13px;margin:0}.locale-tools{display:flex;align-items:center;gap:clamp(6px,1.5vw,14px)}.staff-access{display:inline-flex;align-items:center;min-height:28px;padding:2px 7px;border:1px solid #d5bfb8;border-radius:5px;color:#552e20;background:#fff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}.staff-access:hover,.staff-access:focus-visible{background:#ffe7da}@media(max-width:365px){.locale-tools #locale-label{display:none}}
+
+html{scroll-padding-top:134px}
+.sticky-shell{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid #e8ddd6;box-shadow:0 4px 14px #3221190c}
+.sticky-shell .top{height:70px}
+@media(max-width:710px){html{scroll-padding-top:110px}.sticky-shell .top{height:57px}.sticky-shell .lang-strip .wrap{min-height:36px}}
 </style>
-<link rel="stylesheet" href="quote-form.css">
+<link rel="stylesheet" href="quote-form-layout.css">
 </head>
-<body>
+<body id="top">
+<div class="sticky-shell">
 <div class="lang-strip"><div class="wrap"><div class="locale-tools"><span id="locale-label">MALAYSIA</span><a class="staff-access" id="staff-access" href="https://landing.ashcore.my/">Staff access</a></div><div class="languages" role="group" aria-label="Language / Bahasa"><button type="button" data-lang-switch="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang-switch="ms" lang="ms" aria-pressed="false">Bahasa Melayu</button></div></div></div>
-<div id="site-content">
-<header class="wrap top" id="top">
+<div id="site-header"><header class="wrap top">
 <a href="#top" class="brand" aria-label="Ashcore home"><svg class="logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="21" cy="21" r="18" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
                     <circle cx="21" cy="21" r="9" fill="#FF6B35"/>
@@ -53,7 +58,10 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
                 <span class="logo-text"><span>ash</span>core</span></a>
 <nav class="nav" aria-label="Main navigation"><a href="#who">Who we help</a><a href="#services">What you get</a><a href="#sample">Sample report</a><a href="#process">How it works</a></nav>
 <a class="btn" href="#quote">Get a quote <span aria-hidden="true">↗</span></a>
-</header>
+</header></div>
+</div>
+<div id="site-content">
+
 <main>
 <div class="wrap hero">
 <div><div class="eyebrow"><span class="dot"></span> For Malaysian Enterprises &amp; Sdn Bhd</div><h1>Send us your records.<br><em>Get clear reports back.</em></h1><p>Ashcore helps you take back control of your business finances. Get a clear view of your income statement, balance sheet and cash flow, so you know whether you’re making a profit, where your money goes and what needs your attention.</p><div class="actions"><a class="btn" href="#quote">Get a quote <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#sample">Explore a sample report</a></div><p class="fine">Monthly management reporting and year-end preparation support.</p></div>
@@ -73,7 +81,7 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 <div class="stage-bottom">Illustrative figures from a test case. No client data.</div>
 </div>
 </div>
-<div class="ribbon"><div class="wrap"><a href="#enterprise">I run an Enterprise →</a><a href="#sdn-bhd">I run a Sdn Bhd →</a><span>Reports in English or Bahasa Melayu</span></div></div>
+<nav class="ribbon" aria-label="Choose your business type"><div class="wrap"><div class="ribbon-title">Choose your business type</div><div class="ribbon-actions"><a href="#enterprise">Enterprise <span aria-hidden="true">→</span></a><a href="#sdn-bhd">Sdn Bhd <span aria-hidden="true">→</span></a></div><span class="ribbon-note">Reports in English or Bahasa Melayu</span></div></nav>
 <section id="who" class="content wrap audience"><div class="sectionhead"><div class="eyebrow">Who we help</div><h2>Start with the business you run.</h2><p>Both routes start with your records. The reports and year-end schedules are scoped to your business.</p></div>
 <div class="audience-grid"><article class="card" id="enterprise"><span class="num">01 / SOLE PROPRIETORS &amp; PARTNERSHIPS</span><h3>Enterprise</h3><p>See what the business earned and spent, separate owner drawings from business expenses, and get your records in order for year-end review.</p><p><a href="#quote">Discuss your Enterprise →</a></p></article>
 <article class="card" id="sdn-bhd"><span class="num">02 / PRIVATE LIMITED COMPANIES</span><h3>Sdn Bhd</h3><p>Give directors a clearer view of profit, cash and outstanding balances. Prepare supporting schedules and draft year-end reports for your appointed professionals to review.</p><p><a href="#quote">Discuss your Sdn Bhd →</a></p></article></div></section>
@@ -102,8 +110,7 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="footer-wordmark"><svg viewBox="0 0 42 42" width="35" height="35" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="18" stroke="#ffffff" stroke-width="2.5"/><circle cx="21" cy="21" r="9" fill="#FF6B35"/><circle cx="21" cy="21" r="3.5" fill="#ffffff"/></svg><span><em>ash</em>core</span></div><p>Clear reports for better business decisions.</p></div><div class="footer-meta"><span>© 2026 Ashcore Digital Solution. All rights reserved.</span><span class="version-stamp"><b aria-hidden="true"></b>Website v2.0</span></div></div></footer>
 </div>
-<template id="malay-content">
-<header class="wrap top" id="top">
+<template id="malay-header"><header class="wrap top">
 <a href="#top" class="brand" aria-label="Halaman utama Ashcore"><svg class="logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <circle cx="21" cy="21" r="18" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>
                     <circle cx="21" cy="21" r="9" fill="#FF6B35"/>
@@ -112,7 +119,9 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
                 <span class="logo-text"><span>ash</span>core</span></a>
 <nav class="nav" aria-label="Navigasi utama"><a href="#who">Siapa yang kami bantu</a><a href="#services">Apa yang anda terima</a><a href="#sample">Contoh laporan</a><a href="#process">Cara kami membantu</a></nav>
 <a class="btn" href="#quote">Minta sebut harga <span aria-hidden="true">↗</span></a>
-</header>
+</header></template>
+<template id="malay-content">
+
 <main>
 <div class="wrap hero">
 <div><div class="eyebrow"><span class="dot"></span> Untuk Enterprise dan Sdn Bhd di Malaysia</div><h1>Urus kewangan<br><em>dengan lebih yakin.</em></h1><p>Ashcore akan membantu anda menyusun rekod dan menyediakan laporan supaya kewangan perniagaan anda lebih mudah difahami. Melalui penyata untung rugi, penyata kedudukan kewangan dan penyata aliran tunai, anda dapat menilai prestasi perniagaan dan mengenal pasti perkara yang memerlukan perhatian.</p><div class="actions"><a class="btn" href="#quote">Minta sebut harga <span aria-hidden="true">↗</span></a><a class="btn ghost" href="#sample">Lihat contoh laporan</a></div><p class="fine">Laporan bulanan, pengemaskinian rekod dan persediaan akhir tahun.</p></div>
@@ -132,7 +141,7 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 <div class="stage-bottom">Angka ini sekadar contoh. Tiada rekod pelanggan digunakan.</div>
 </div>
 </div>
-<div class="ribbon"><div class="wrap"><a href="#enterprise">Untuk Enterprise →</a><a href="#sdn-bhd">Untuk Sdn Bhd →</a><span>Laporan dalam bahasa Inggeris atau Bahasa Melayu</span></div></div>
+<nav class="ribbon" aria-label="Pilih jenis perniagaan"><div class="wrap"><div class="ribbon-title">Pilih jenis perniagaan</div><div class="ribbon-actions"><a href="#enterprise">Enterprise <span aria-hidden="true">→</span></a><a href="#sdn-bhd">Sdn Bhd <span aria-hidden="true">→</span></a></div><span class="ribbon-note">Laporan dalam bahasa Inggeris atau Bahasa Melayu</span></div></nav>
 <section id="who" class="content wrap audience"><div class="sectionhead"><div class="eyebrow">Siapa yang kami bantu</div><h2>Perkhidmatan mengikut jenis perniagaan</h2><p>Keperluan Enterprise dan Sdn Bhd berbeza. Kami sediakan laporan mengikut jenis perniagaan, rekod yang ada dan tujuan laporan itu digunakan.</p></div>
 <div class="audience-grid"><article class="card" id="enterprise"><span class="num">01 / MILIKAN TUNGGAL DAN PERKONGSIAN</span><h3>Enterprise</h3><p>Ketahui hasil dan belanja perniagaan. Kami membantu anda mengasingkan ambilan pemilik daripada perbelanjaan perniagaan dan mengemas kini rekod untuk semakan akhir tahun.</p><p><a href="#quote">Bincang keperluan Enterprise →</a></p></article>
 <article class="card" id="sdn-bhd"><span class="num">02 / SYARIKAT SENDIRIAN BERHAD</span><h3>Sdn Bhd</h3><p>Beri pengarah gambaran yang jelas tentang untung, baki tunai dan bayaran tertunggak. Kami sediakan jadual sokongan dan draf laporan akhir tahun untuk disemak oleh pihak profesional yang anda lantik.</p><p><a href="#quote">Bincang keperluan Sdn Bhd →</a></p></article></div></section>
@@ -162,11 +171,14 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 <footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="footer-wordmark"><svg viewBox="0 0 42 42" width="35" height="35" fill="none" aria-hidden="true"><circle cx="21" cy="21" r="18" stroke="#ffffff" stroke-width="2.5"/><circle cx="21" cy="21" r="9" fill="#FF6B35"/><circle cx="21" cy="21" r="3.5" fill="#ffffff"/></svg><span><em>ash</em>core</span></div><p>Laporan yang membantu anda memahami kewangan perniagaan.</p></div><div class="footer-meta"><span>© 2026 Ashcore Digital Solution. Hak cipta terpelihara.</span><span class="version-stamp"><b aria-hidden="true"></b>Versi laman v2.0</span></div></div></footer>
 </template>
 <script>
+const siteHeader=document.getElementById('site-header');
+const headEN=siteHeader.innerHTML;
+const headMS=document.getElementById('malay-header').innerHTML;
 const content=document.getElementById('site-content');
 const english=content.innerHTML;
 const malay=document.getElementById('malay-content').innerHTML;
 const selector=document.querySelectorAll('[data-lang-switch]');
-const copy={en:{lang:'en-MY',staff:'Staff access',label:'MALAYSIA',title:'Ashcore | Monthly reporting for Malaysian Enterprises & Sdn Bhd',body:english},ms:{lang:'ms-MY',staff:'Akses staf',label:'MALAYSIA',title:'Ashcore | Laporan pengurusan bulanan untuk Enterprise dan Sdn Bhd',body:malay}};
+const copy={en:{lang:'en-MY',staff:'Staff access',label:'MALAYSIA',title:'Ashcore | Monthly reporting for Malaysian Enterprises & Sdn Bhd',body:english,header:headEN},ms:{lang:'ms-MY',staff:'Akses staf',label:'MALAYSIA',title:'Ashcore | Laporan pengurusan bulanan untuk Enterprise dan Sdn Bhd',body:malay,header:headMS}};
 let language='en';
 function setQuoteEmail(){
   const link=content.querySelector('[data-email-subject]');
@@ -189,6 +201,7 @@ for(const btn of selector)btn.addEventListener('click',()=>{
   document.title=copy[next].title;
   document.getElementById('locale-label').textContent=copy[next].label;
   document.getElementById('staff-access').textContent=copy[next].staff;
+  siteHeader.innerHTML=copy[next].header;
   content.innerHTML=copy[next].body;
   setQuoteEmail();
   for(const option of selector)option.setAttribute('aria-pressed',String(option===btn));
@@ -201,7 +214,7 @@ content.addEventListener('click',e=>{
   if(btn && content.contains(btn))selectSample(btn.dataset.tab);
 });
 </script>
-<script defer src="quote-form.js"></script>
+<script defer src="quote-form-layout.js"></script>
 </body><!-- Embedded dmsans font licence:
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
