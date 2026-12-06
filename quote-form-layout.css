@@ -1,0 +1,37 @@
+.quote .wrap:has(.quote-form-card){grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(22px,5vw,66px);align-items:start}
+.quote .wrap:has(.quote-form-card) .quote-privacy{display:none}
+.quote .wrap:has(.quote-form-card) .quote-intro{padding-top:20px}
+.quote-form-card{min-width:0;padding:clamp(17px,3vw,30px);border:1px solid #ecdcd5;border-radius:16px;background:#fff;box-shadow:0 12px 36px #77452b0a}
+.quote-live-form{display:grid;gap:13px;min-width:0}
+.quote-live-form h3{margin:0 0 2px;font-size:24px;line-height:1.2}
+.quote-fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+.quote-wide{grid-column:1/-1}
+.quote-live-form label{align-content:space-between;display:grid;gap:5px;font-weight:700;font-size:13px;min-width:0}
+.quote-live-form :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:8px 10px;font:inherit;font-weight:400;border:1px solid #c7c1ba;border-radius:7px;background:#fff;color:#1a1a1a}
+.quote-live-form textarea{min-height:68px;resize:vertical}
+.quote-live-form :is(input,select,textarea):focus-visible{outline:2px solid #245e58;outline-offset:1px}
+.quote-live-form button{justify-self:start;cursor:pointer}
+.quote-live-form button:disabled{cursor:wait}
+.quote .quote-form-note{margin:0;font-size:12px;line-height:1.45}
+.quote-form-note:empty{display:none}
+.quote-challenge{max-width:100%;min-width:0}
+.quote-live-form [role=status]:not(:empty){border-left:3px solid #2a9d8f;padding:5px 9px;color:#253934}
+.quote .quote-form-card .quote-contact{padding:13px 0 0;margin:17px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border:none;border-top:1px solid #eadfd9;border-radius:0;background:none}
+.quote-form-card .quote-contact h3,.quote-form-card .quote-contact p:not(.quote-fallback-label){display:none}
+.quote .quote-form-card .quote-contact .quote-fallback-label{font-size:12px;margin:0;line-height:1.35}
+.quote .quote-form-card .quote-contact .actions{display:flex;flex-wrap:wrap;gap:13px;margin:0}
+.quote .quote-form-card .quote-contact .btn{background:none;color:#664137;box-shadow:none;padding:4px 0;border:0;border-radius:0;min-height:32px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.quote .quote-form-card .quote-contact .btn:hover{color:#202020}
+@media(max-width:780px){.quote .wrap:has(.quote-form-card){grid-template-columns:minmax(0,1fr);gap:16px}.quote .wrap:has(.quote-form-card) .quote-intro{padding-top:0}.quote-form-card{padding:17px}}
+@media(max-width:520px){.quote-fields-grid{grid-template-columns:minmax(0,1fr);gap:11px}.quote-live-form button{width:100%}}
+
+.ribbon{padding:15px 0;background:#edf5f1;border-block:1px solid #d4e5dc;color:#1a4640}
+.ribbon .wrap{display:grid;grid-template-columns:max-content minmax(220px,1fr) minmax(150px,auto);align-items:center;justify-content:initial;gap:12px 24px}
+.ribbon-title{font-weight:800;font-size:13px}
+.ribbon-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:440px}
+.ribbon .wrap .ribbon-actions a{min-height:43px;padding:8px 13px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#fff;color:#153c36;border:1px solid #c1d7cd;border-radius:7px;font-weight:800;font-size:14px;text-decoration:none}
+.ribbon .wrap .ribbon-actions a:hover{background:#dbede6;border-color:#6d9f90}
+.ribbon .ribbon-actions a span{font-size:16px;color:#28695b}
+.ribbon .ribbon-note{font-size:12px;line-height:1.4;text-align:right}
+@media(max-width:900px){.ribbon .wrap{grid-template-columns:1fr 1fr;gap:8px 16px}.ribbon-title{grid-column:1/-1}}
+@media(max-width:580px){.ribbon .wrap{grid-template-columns:1fr;gap:7px}.ribbon-actions{max-width:none}.ribbon .ribbon-note{text-align:left}}
