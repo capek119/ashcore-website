@@ -1,5 +1,5 @@
 const ORIGIN = 'https://ashcore.my';
-const enquiries = 'ahmadsayfiqhamzi.ml@gmail.com';
+const enquiries = 'ahmadsyafiqhamzi.ml@gmail.com';
 const type = {enterprise:'Enterprise', sdn:'Sdn Bhd'};
 const scope = {monthly:'Monthly reporting',catchup:'Catch-up work',yearend:'Year-end preparation',other:'Not sure yet'};
 const owns = (obj,key) => Object.hasOwn(obj,key);
