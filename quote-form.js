@@ -5,12 +5,12 @@
     en:{
       heading:'Request a quote', business:'Business name', email:'Email address', type:'Business type', scope:'What do you need help with?', details:'Anything else? (optional)', select:'Choose an option', types:['Enterprise','Sdn Bhd'], scopes:['Monthly reporting','Catch-up work','Year-end preparation','Not sure yet'],
       privacy:'We use these details to answer your enquiry. Please don’t include financial records, tax IDs or other sensitive information.',
-      submit:'Send quote request', sending:'Sending…', wait:'Please complete the spam check.', success:'Enquiry received. We’ll be in touch. Please check your inbox for confirmation.', partial:'Enquiry received. We couldn’t send the confirmation email, but we’ll be in touch.', error:'We couldn’t confirm receipt. Try again or contact us by email or WhatsApp.', limit:'Too many attempts. Wait a minute and try again.'
+      submit:'Send quote request', sending:'Sending…', wait:'Please complete the spam check.', success:'Enquiry received. We’ll be in touch.', error:'We couldn’t confirm receipt. Try again or contact us by email or WhatsApp.', limit:'Too many attempts. Wait a minute and try again.'
     },
     ms:{
       heading:'Minta sebut harga', business:'Nama perniagaan', email:'Alamat e-mel', type:'Jenis perniagaan', scope:'Apakah bantuan yang anda perlukan?', details:'Maklumat tambahan (jika ada)', select:'Sila pilih', types:['Enterprise','Sdn Bhd'], scopes:['Pelaporan bulanan','Pengemaskinian rekod','Persediaan akhir tahun','Belum pasti'],
       privacy:'Kami menggunakan maklumat ini untuk menjawab pertanyaan anda. Jangan sertakan rekod kewangan, nombor cukai atau maklumat sulit.',
-      submit:'Hantar permintaan', sending:'Sedang menghantar…', wait:'Sila lengkapkan semakan keselamatan.', success:'Pertanyaan anda telah diterima. Kami akan menghubungi anda. Sila semak e-mel pengesahan.', partial:'Pertanyaan anda telah diterima. E-mel pengesahan tidak dapat dihantar, tetapi kami akan menghubungi anda.', error:'Kami tidak dapat mengesahkan penerimaan pertanyaan anda. Cuba lagi atau hubungi kami melalui e-mel atau WhatsApp.', limit:'Terlalu banyak percubaan. Tunggu seminit dan cuba lagi.'
+      submit:'Hantar permintaan', sending:'Sedang menghantar…', wait:'Sila lengkapkan semakan keselamatan.', success:'Pertanyaan anda telah diterima. Kami akan menghubungi anda.', error:'Kami tidak dapat mengesahkan penerimaan pertanyaan anda. Cuba lagi atau hubungi kami melalui e-mel atau WhatsApp.', limit:'Terlalu banyak percubaan. Tunggu seminit dan cuba lagi.'
     }
   };
   const el = (tag, value='') => {const node=document.createElement(tag);node.textContent=value;return node;};
@@ -63,7 +63,7 @@
         });
         const out=await res.json();
         if(!res.ok||out.received!==true){status.textContent=res.status===429?c.limit:c.error;return;}
-        status.textContent=out.confirmation?c.success:c.partial;
+        status.textContent=c.success;
         form.reset();id=undefined;
       }catch{status.textContent=c.error;}
       finally{
