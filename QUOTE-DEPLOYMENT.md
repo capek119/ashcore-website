@@ -1,14 +1,13 @@
-# Ashcore quote enquiries
-This is a staged implementation. Do not merge or activate it until the sender, endpoint and delivery are verified. The original contact links remain available if the form cannot start. The unconfigured frontend does not render a form.
+# Ashcore quote enquiries: internal delivery only
 
-## One-time configuration
-1. Authorise use of Resend for quote email. Verify a **sending subdomain** (`notify.ashcore.my`) in Resend using its supplied DNS records. Do not change the apex web or mail routing. Create a sending-only API key limited to that verified subdomain.
-2. In the Ashcore Cloudflare account, create a Turnstile managed widget allowing `ashcore.my`. Use its public site key in place of the placeholder in `quote-form.js`. Keep its secret out of Git and chat.
-3. Validate the Worker rate-limiting namespace ID is unused in the account; deploy the Worker configuration with route `ashcore.my/api/quote` and add `TURNSTILE_SECRET` and `RESEND_API_KEY` as Worker secrets. The Worker accepts only same-origin JSON for this route. There is no database; submissions are sent via Resend and retained according to provider/inbox settings. Confirm the website's privacy wording covers the service and avoid retaining enquiry details in Worker logs.
-4. Verify the exact recipient spelling on the existing homepage. The code sends internal messages to that confirmed Gmail and sets Reply-To to the visitor. Confirmation emails from `quotes@notify.ashcore.my` use a fixed, generic message and Reply-To to Ashcore.
-5. Test in a staging copy with the approved sender and approved, controlled addresses. Verify both Gmail receipts and both customer-language confirmations, not just the success banner. Test with Turnstile enabled, simulate temporary failure, and inspect the rate limit. Then publish the preview branch and run a production smoke test. If the provider or domain is not ready, do not enable the live widget.
+The quote form emails the confirmed Ashcore Gmail once per accepted submission. It does not email customers. Email and WhatsApp remain available when the form is unavailable. Do not merge or enable the form before the owner receives a real, approved smoke-test enquiry.
+
+## Cloudflare setup
+1. In the owner’s Cloudflare account, verify the existing Ashcore Gmail under Email Service destination addresses. The owner must accept the verification email for that mailbox.
+2. Onboard the dedicated sending subdomain `notify.ashcore.my` for Cloudflare Email Service. Restrict the Worker to `quotes@notify.ashcore.my` as sender and the confirmed Gmail as recipient (already declared in `wrangler.quote.toml`). Do not change apex MX, nameservers, or site routing beyond the single Worker path `ashcore.my/api/quote`.
+3. Create a managed Turnstile widget for the Ashcore website. Put its public site key into `quote-form.js` and its secret into the Worker via Cloudflare, never into Git or chat. Validate the configured rate-limiting namespace is unused in the account before deployment.
+4. Before making the form public, verify the endpoint with synthetic submissions in both languages using the actual spam check and controlled recipient. Confirm Gmail has received the messages, that the visitor address is set as Reply-To, and that there was no outgoing mail to the visitor. Check failure messaging. Use a staging site and configure its permitted request origin and Turnstile hostname explicitly, then return them to `ashcore.my` for production.
+5. Keep request bodies out of logs. There is no separate enquiry database; accepted enquiries are stored in Gmail, with mail routed by Cloudflare. Provider message acceptance is not proof of inbox delivery. A manual retry after an ambiguous network failure can generate a duplicate; the message reference helps identify it.
 
 ## Local checks
-Run `node --test quote-worker.test.mjs`. Tests use synthetic details and simulated provider responses; they do not send any real email.
-
-Automatic confirmations are not marketing emails. If confirmation delivery fails after the internal submission is accepted, the UI shows a truthful receipt notice without asking the visitor to submit again.
+Run `node --test quote-worker.test.mjs` for Worker checks. With Python Playwright and Chromium available, run `python quote-browser-qa.py` to simulate quote submissions. These tests send no real email.
