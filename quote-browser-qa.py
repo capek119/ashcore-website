@@ -7,7 +7,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--no-zygote'])
  for width in (1440,390,320):
   page=browser.new_page(viewport={'width':width,'height':900})
-  errors=[];requests=[];state={'status':200,'json':{'received':True,'confirmation':True}}
+  errors=[];requests=[];state={'status':200,'json':{'received':True}}
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.route(origin+'/',lambda r:r.fulfill(path=str(root/'index.html'),content_type='text/html; charset=utf-8'))
   page.route(origin+'/quote-form.js',lambda r:r.fulfill(body=(root/'quote-form.js').read_text().replace('CONFIGURE_TURNSTILE_SITE_KEY','sitekey-test'),content_type='application/javascript'))
@@ -45,9 +45,9 @@ with sync_playwright() as p:
   f.get_by_role('status').get_by_text('Kami tidak dapat mengesahkan',exact=False).wait_for()
   assert f.locator('[name=business]').input_value()=='Retry sample'
   before=requests[-1]['id']
-  state['status']=200;state['json']={'received':True,'confirmation':False}
+  state['status']=200;state['json']={'received':True}
   f.locator('button').click()
-  f.get_by_role('status').get_by_text('E-mel pengesahan tidak dapat dihantar',exact=False).wait_for()
+  f.get_by_role('status').get_by_text('Pertanyaan anda telah diterima',exact=False).wait_for()
   assert requests[-1]['id']==before
   print(width,'English/Malay form, fallback, validation, and delivery states passed',flush=True)
   page.close()
