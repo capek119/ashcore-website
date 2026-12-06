@@ -1,0 +1,17 @@
+name = "ashcore-quotes"
+main = "quote-worker.mjs"
+compatibility_date = "2026-12-06"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "ashcore.my/api/quote", zone_name = "ashcore.my" }]
+
+[vars]
+QUOTE_FROM = "Ashcore <quotes@notify.ashcore.my>"
+
+[[ratelimits]]
+name = "QUOTE_LIMIT"
+namespace_id = "2026120601"
+simple = { limit = 5, period = 60 }
+
+[observability]
+enabled = false
