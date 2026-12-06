@@ -38,6 +38,7 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 
 .site-footer{background:#1A1A1A;border-top:3px solid #FF6B35;padding:25px 0 15px}.site-footer .wrap{display:block}.footer-main,.footer-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.footer-main{padding-bottom:18px}.footer-main p{font-size:14px;color:#eee}.footer-wordmark{display:inline-flex;gap:8px;align-items:center;font-size:23px;font-weight:750;letter-spacing:-.02em}.footer-wordmark em{color:#FF6B35;font-style:normal}.footer-meta{padding-top:12px;border-top:1px solid #505050;color:#ddd;font-size:11px}.version-stamp{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #555;border-radius:5px;color:#eee;letter-spacing:.04em}.version-stamp b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF6B35}
 .quote-contact{align-self:center;background:white;border:1px solid #E8E8E6;border-radius:14px;padding:20px;min-width:0}.quote-contact h3{font-size:20px;margin:0 0 8px}.quote-contact .actions{margin:16px 0 12px}.quote-tip{font-size:13px;margin:0}</style>
+<link rel="stylesheet" href="quote-form.css">
 </head>
 <body>
 <div class="lang-strip"><div class="wrap"><span id="locale-label">MALAYSIA</span><div class="languages" role="group" aria-label="Language / Bahasa"><button type="button" data-lang-switch="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang-switch="ms" lang="ms" aria-pressed="false">Bahasa Melayu</button></div></div></div>
@@ -198,6 +199,7 @@ content.addEventListener('click',e=>{
   if(btn && content.contains(btn))selectSample(btn.dataset.tab);
 });
 </script>
+<script defer src="quote-form.js"></script>
 </body><!-- Embedded dmsans font licence:
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
