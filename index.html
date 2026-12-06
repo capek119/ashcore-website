@@ -37,10 +37,11 @@ html[lang^="ms"] .hero h1{font-size:clamp(45px,5.3vw,76px)}@media(max-width:710p
 .detailed-sample .sample-heading{max-width:760px;margin-bottom:23px}.detailed-sample .sample-heading p{max-width:630px}.detailed-sample .samplebox{max-width:1050px}.report-panel{padding:16px 20px}.report-panel-id h3{font-size:23px;margin:8px 0 13px}.report-sheet{border:1px solid #E8E8E6;border-radius:8px;background:white;overflow:hidden;margin-bottom:9px}.report-sheet h4{font-size:13px;margin:0;padding:7px 10px;background:#FDF8F5}.report-table-scroll{overflow-x:auto}.report-sheet table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.report-sheet th,.report-sheet td{padding:5px 9px;text-align:right;border-bottom:1px solid #E8E8E6}.report-sheet th:first-child{text-align:left;font-weight:500}.report-sheet thead th{background:#FAFAF9;font-weight:720}.report-sheet td{white-space:nowrap}.report-sheet .subtotal{background:#FAFAF9;font-weight:750}.report-sheet .total{background:#FFF4F0;font-weight:800}.report-sheet .subtotal th,.report-sheet .total th{font-weight:750}.sample-scroll{display:none}.report-footnote{font-size:12px}.report-table-scroll:focus-visible{outline:2px solid #AA3C18;outline-offset:-2px}@media(max-width:710px){.report-panel{padding:10px}.report-sheet table{min-width:430px}.report-sheet th,.report-sheet td{padding:5px}.report-sheet .sample-scroll{display:block;margin:2px 6px 5px;font-size:10px}}
 
 .site-footer{background:#1A1A1A;border-top:3px solid #FF6B35;padding:25px 0 15px}.site-footer .wrap{display:block}.footer-main,.footer-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.footer-main{padding-bottom:18px}.footer-main p{font-size:14px;color:#eee}.footer-wordmark{display:inline-flex;gap:8px;align-items:center;font-size:23px;font-weight:750;letter-spacing:-.02em}.footer-wordmark em{color:#FF6B35;font-style:normal}.footer-meta{padding-top:12px;border-top:1px solid #505050;color:#ddd;font-size:11px}.version-stamp{display:flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #555;border-radius:5px;color:#eee;letter-spacing:.04em}.version-stamp b{display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF6B35}
-.quote-contact{align-self:center;background:white;border:1px solid #E8E8E6;border-radius:14px;padding:20px;min-width:0}.quote-contact h3{font-size:20px;margin:0 0 8px}.quote-contact .actions{margin:16px 0 12px}.quote-tip{font-size:13px;margin:0}</style>
+.quote-contact{align-self:center;background:white;border:1px solid #E8E8E6;border-radius:14px;padding:20px;min-width:0}.quote-contact h3{font-size:20px;margin:0 0 8px}.quote-contact .actions{margin:16px 0 12px}.quote-tip{font-size:13px;margin:0}.locale-tools{display:flex;align-items:center;gap:clamp(6px,1.5vw,14px)}.staff-access{display:inline-flex;align-items:center;min-height:28px;padding:2px 7px;border:1px solid #d5bfb8;border-radius:5px;color:#552e20;background:#fff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}.staff-access:hover,.staff-access:focus-visible{background:#ffe7da}@media(max-width:365px){.locale-tools #locale-label{display:none}}
+</style>
 </head>
 <body>
-<div class="lang-strip"><div class="wrap"><span id="locale-label">MALAYSIA</span><div class="languages" role="group" aria-label="Language / Bahasa"><button type="button" data-lang-switch="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang-switch="ms" lang="ms" aria-pressed="false">Bahasa Melayu</button></div></div></div>
+<div class="lang-strip"><div class="wrap"><div class="locale-tools"><span id="locale-label">MALAYSIA</span><a class="staff-access" id="staff-access" href="https://landing.ashcore.my/">Staff access</a></div><div class="languages" role="group" aria-label="Language / Bahasa"><button type="button" data-lang-switch="en" lang="en" aria-pressed="true">English</button><button type="button" data-lang-switch="ms" lang="ms" aria-pressed="false">Bahasa Melayu</button></div></div></div>
 <div id="site-content">
 <header class="wrap top" id="top">
 <a href="#top" class="brand" aria-label="Ashcore home"><svg class="logo-mark" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -164,7 +165,7 @@ const content=document.getElementById('site-content');
 const english=content.innerHTML;
 const malay=document.getElementById('malay-content').innerHTML;
 const selector=document.querySelectorAll('[data-lang-switch]');
-const copy={en:{lang:'en-MY',label:'MALAYSIA',title:'Ashcore | Monthly reporting for Malaysian Enterprises & Sdn Bhd',body:english},ms:{lang:'ms-MY',label:'MALAYSIA',title:'Ashcore | Laporan pengurusan bulanan untuk Enterprise dan Sdn Bhd',body:malay}};
+const copy={en:{lang:'en-MY',staff:'Staff access',label:'MALAYSIA',title:'Ashcore | Monthly reporting for Malaysian Enterprises & Sdn Bhd',body:english},ms:{lang:'ms-MY',staff:'Akses staf',label:'MALAYSIA',title:'Ashcore | Laporan pengurusan bulanan untuk Enterprise dan Sdn Bhd',body:malay}};
 let language='en';
 function setQuoteEmail(){
   const link=content.querySelector('[data-email-subject]');
@@ -186,6 +187,7 @@ for(const btn of selector)btn.addEventListener('click',()=>{
   document.documentElement.lang=copy[next].lang;
   document.title=copy[next].title;
   document.getElementById('locale-label').textContent=copy[next].label;
+  document.getElementById('staff-access').textContent=copy[next].staff;
   content.innerHTML=copy[next].body;
   setQuoteEmail();
   for(const option of selector)option.setAttribute('aria-pressed',String(option===btn));
