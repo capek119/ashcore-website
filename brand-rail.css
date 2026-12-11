@@ -1,0 +1,51 @@
+/* The two-line statement becomes a single, readable side signature. */
+.brand-statement{
+ --signature-size:clamp(3.8rem,7.1vw,6.75rem);
+ --signature-spacing:-.074em;
+ position:relative;background:#f8e5dd;color:#211915;scroll-margin-top:18svh;
+}
+.brand-stage{
+ min-height:81svh;display:grid;place-items:center;text-align:center;
+ padding:clamp(42px,8vw,106px) 28px;position:relative;overflow:hidden;isolation:isolate;
+}
+.brand-stage::after{
+ content:"";position:absolute;z-index:-1;right:-15%;top:50%;transform:translateY(-50%);
+ width:min(75vw,950px);aspect-ratio:1;border:1px solid #d09984;border-radius:50%;
+ box-shadow:0 0 0 65px #edbea99c,0 0 0 66px #d7a593a8;
+ opacity:.32;pointer-events:none;
+}
+.brand-type{
+ font:750 var(--signature-size)/.98 var(--sans);letter-spacing:var(--signature-spacing);
+ text-align:center;margin:0;
+}
+.brand-type span{display:block}
+.brand-type span+span{color:#973d25;margin-block-start:.085em}
+.brand-stage h2{max-width:100%;text-wrap:balance}
+.brand-flight,.brand-rail{display:none;pointer-events:none;position:fixed;z-index:8}
+.brand-flight{left:0;top:0;width:max-content;white-space:nowrap;transform-origin:center}
+.brand-rail{
+ left:25px;top:53%;transform:translate(-50%,-50%) rotate(-90deg);
+ align-items:center;gap:.7em;padding:.61em 1.16em;
+ font:700 17px/1.05 var(--sans);letter-spacing:.005em;white-space:nowrap;
+ color:#fff7f2;background:#211915;border:1px solid #f9b29a;border-radius:100px;
+ box-shadow:0 3px 12px #25130b4d;
+}
+.brand-rail::before{content:"";width:.44em;height:.44em;background:#ff895f;border-radius:50%}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .brand-stage h2 span{opacity:var(--fly,1);transform:translate3d(calc(-1 * var(--fly-distance,0px)),calc(18px * (1 - var(--fly,1))),0) scale(calc(.94 + .06 * var(--fly,1)))}
+ .brand-stage h2 span+span{transform:translate3d(var(--fly-distance,0px),calc(24px * (1 - var(--fly,1))),0) scale(calc(.94 + .06 * var(--fly,1)))}
+}
+@media(min-width:1180px) and (min-height:620px) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .brand-stage h2{width:max-content;white-space:nowrap;text-wrap:nowrap}
+ :lang(ms) .brand-statement{--signature-size:clamp(3.55rem,5.9vw,5.65rem)}
+ .brand-statement.is-travelling .brand-stage h2{opacity:0}
+ .brand-statement.is-travelling .brand-flight{display:block}
+ .brand-statement.is-travelling .brand-rail{display:flex}
+ .scroll-story .context-inner{width:min(1200px,calc(100% - 102px))}
+}
+@media(max-width:760px){
+ .brand-statement{--signature-size:clamp(2.6rem,10vw,4.2rem)}
+ .brand-stage{min-height:60svh;padding:64px 20px}
+ .brand-stage h2{letter-spacing:-.062em}
+ :lang(ms) .brand-statement{--signature-size:clamp(2.45rem,8.7vw,3.8rem)}
+}
