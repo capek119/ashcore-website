@@ -21,8 +21,9 @@
 .context-inner h2,.home-method h2,.home-client h2,.home-simple h2,.home-credentials h2{font-family:var(--sans);font-weight:400;letter-spacing:-.058em;line-height:1.04;margin:0;text-wrap:balance}
 .context-inner h2{font-size:clamp(1.65rem,3.8vw,3.25rem);line-height:1.18;letter-spacing:-.052em;text-wrap:initial}
 @media(min-width:761px){
-  .context-inner{container-type:inline-size}
-  .context-inner h2{font-size:clamp(1.65rem,3.85cqi,3.25rem)}
+  .context-inner{width:min(1200px,calc(100% - 64px));container-type:inline-size}
+  .context-inner h2{font-size:clamp(1.65rem,4.50cqi,3.45rem)}
+  :lang(ms) .context-inner h2{font-size:clamp(1.65rem,4.15cqi,3.30rem)}
 }
 .context-line{display:block}
 .context-line+.context-line{margin-top:.36em}
