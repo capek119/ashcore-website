@@ -1,0 +1,8 @@
+.quote-shell{max-width:720px;margin-inline:auto}
+.quote-shell .quote-contact{border:1px solid #ecdcd5;border-radius:16px;background:#fff;padding:clamp(16px,4vw,30px)}
+.quote-shell .actions{display:flex;flex-wrap:wrap;gap:.7rem 1.15rem;margin-block:.8rem}
+.quote-shell .btn{color:#42251a;font-weight:700}
+.quote-live-form button.btn{border:1px solid #e85424;border-radius:9px;background:#ff6b35;color:#201611;padding:.72rem 1.1rem;min-height:44px}
+.quote-live-form :is(input,select,textarea):focus-visible{outline-color:#a84021}
+.quote-live-form [role=status]:not(:empty){border-color:#a84021;color:#44261b}
+.quote-shell .quote-form-card .quote-contact{box-shadow:none}

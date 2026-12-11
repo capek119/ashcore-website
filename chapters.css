@@ -1,0 +1,65 @@
+/* One palette, with motion chosen for the job of each page. */
+.interior{--paper:#fafaf9;--ink:#1a1a1a;--dark:#1a1a1a;--line:#e8e8e6;--soft:#fff4f0;--accent:#aa3c18;--muted:#555;--coral:#ff6b35;background:var(--paper);color:var(--ink)}
+.interior .site-head{background:var(--paper)}
+.interior .logo-text>span{color:var(--coral)}
+.interior .solid{background:var(--coral);color:var(--ink)}
+.interior .solid:hover{background:#f77949}
+.interior .intro h1{font-family:var(--sans);letter-spacing:-.067em}
+.interior .intro .lede{color:var(--muted)}
+.interior .callout{background:var(--paper)}
+.interior .site-footer{background:var(--paper)}
+/* Services: three clearly different chapters, with quick jumps and native disclosure. */
+.page-services .service-jumps a{background:#fff;border:1px solid var(--line)}
+.page-services .service-jumps a:hover,.page-services .service-jumps a[aria-current]{background:var(--soft);border-color:var(--accent)}
+.page-services .service-card{position:relative;background:var(--dark);border:1px solid transparent}
+.page-services .service:nth-of-type(2) .service-card{background:var(--coral);color:var(--ink)}
+.page-services .service:nth-of-type(2) .eyebrow{color:var(--ink)}
+.page-services .service:nth-of-type(3) .service-card{background:#fff;color:var(--ink);border-color:var(--line)}
+.page-services .service:nth-of-type(3) .eyebrow{color:var(--accent)}
+.page-services .service-card .eyebrow::after{content:"";display:block;width:48px;height:3px;margin-top:12px;background:var(--coral);border-radius:3px;transform-origin:left}
+.page-services .service:nth-of-type(2) .eyebrow::after{background:var(--ink)}
+.page-services .service-body details[open] summary{color:var(--accent)}
+/* Sample: read the chart before exploring the actual reports. */
+.page-sample .sample-spotlight{background:var(--dark);color:#fff}
+.page-sample .sample-spotlight .mini{background:#fff;color:var(--ink);border-color:var(--line)}
+.page-sample .mini svg rect{transform-box:fill-box}
+.page-sample .mini svg rect:nth-of-type(1){transform-origin:center bottom}
+.page-sample .mini svg rect:nth-of-type(n+2){transform-origin:center top}
+.page-sample .samplebox{background:white}
+.page-sample .tabbar{background:var(--soft)}
+.page-sample .tabbar [aria-pressed=true]{background:var(--coral);color:var(--ink)}
+/* Story: the original founder portrait remains personal, not a stock image. */
+.page-story .founder-story{background:var(--soft);border-block:1px solid #f2e1db}
+.page-story .founder-bio{background:#fff;border:1px solid var(--line)}
+.page-story .founder-media{position:relative;overflow:hidden}
+.page-story .founder-media::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--coral);transform-origin:left}
+.page-story .founder-photo{transform:scale(1);object-fit:cover}
+.page-story .founder-copy{align-self:center}
+/* Quote: lead the eye to the form; never animate, hide or shift fields. */
+.page-contact .contact form{background:#fff;border:1px solid var(--line);border-top:0;max-width:none}
+.page-contact .contact{position:relative}
+.page-contact .contact::before{content:"";display:block;height:5px;border-radius:10px 10px 0 0;background:var(--coral);transform-origin:left}
+.page-contact .contact :is(input,select,textarea){background:#fff;border-color:#aaa}
+.page-contact .contact :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.page-contact .preview-notice{background:var(--soft);padding:10px 12px;border-radius:7px}
+@media screen and (prefers-reduced-motion:no-preference){
+  .chapter-motion.page-services .service-card .eyebrow::after,
+  .chapter-motion.page-contact .contact::before,
+  .chapter-motion.page-story .founder-media::after{transform:scaleX(.12);transition:transform 600ms cubic-bezier(.22,.8,.19,1)}
+  .chapter-motion.page-services .service.in-view .eyebrow::after,
+  .chapter-motion.page-contact .contact.in-view::before,
+  .chapter-motion.page-story .founder-story.in-view .founder-media::after{transform:scaleX(1)}
+  .chapter-motion.page-story .founder-photo{transform:scale(1.065);transition:transform 850ms cubic-bezier(.22,.8,.19,1)}
+  .chapter-motion.page-story .founder-story.in-view .founder-photo{transform:scale(1)}
+  .chapter-motion.page-services .service-body details[open] p{animation:accordion-open 230ms ease-out both}
+  .chapter-motion.page-sample .sample-spotlight .mini svg rect{transform:scaleY(.08);transition:transform 580ms cubic-bezier(.25,.76,.18,1)}
+  .chapter-motion.page-sample .sample-spotlight.in-view .mini svg rect{transform:scaleY(1)}
+  .chapter-motion.page-sample .mini svg rect:nth-of-type(2){transition-delay:80ms}
+  .chapter-motion.page-sample .mini svg rect:nth-of-type(3){transition-delay:155ms}
+  .chapter-motion.page-sample [data-report-panel][data-switched]:not([hidden]){animation:report-switch 250ms ease-out both}
+  @keyframes accordion-open{from{transform:translateY(-5px);opacity:.45}to{transform:none;opacity:1}}
+  @keyframes report-switch{from{transform:translateY(6px);opacity:.55}to{transform:none;opacity:1}}
+}
+.page-story .founder-story-grid{width:min(1280px,calc(100% - 112px));margin-inline:auto}
+.page-story .founder-story h2,.interior .callout h2{font-family:var(--sans);letter-spacing:-.058em}
+@media(max-width:760px){.page-story .founder-story-grid{width:calc(100% - 34px)}}

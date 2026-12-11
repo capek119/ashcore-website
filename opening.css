@@ -1,0 +1,113 @@
+/* Live Ashcore palette: logo coral, charcoal, white and a pale coral tint. */
+.home-page{--ash-coral:#ff6b35;--ash-charcoal:#1a1a1a;--ash-tint:#fff4f0;--paper:#fafaf9;--ink:var(--ash-charcoal);--line:#e8e8e6;--accent:#aa3c18;--soft:var(--ash-tint);background:var(--paper);color:var(--ink)}
+.home-page .logo-text>span,.mark-name strong{color:var(--ash-coral)}
+.home-page .utilities .solid{background:var(--ash-coral);color:var(--ash-charcoal)}
+.home-page .utilities .solid:hover{background:#f77949}
+.home-page .site-head{background:var(--paper);border:none}
+.home-page .header,.opening{width:calc(100% - clamp(34px,5vw,84px));max-width:1540px}
+.home-page .header nav a[aria-current]{background:transparent;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--ash-coral);text-decoration-thickness:2px}
+.opening{min-height:min(800px,calc(100svh - 118px));padding:clamp(32px,5.2vh,64px) 0 clamp(34px,5.8vh,58px);display:grid;align-content:space-between;gap:clamp(38px,6vh,92px)}
+.opening h1{max-width:1070px;margin:0;font-size:clamp(3.9rem,7.4vw,8.1rem);font-weight:400;font-family:var(--sans);letter-spacing:-.073em;line-height:.94;text-wrap:balance}
+.opening-base{display:flex;align-items:end;justify-content:space-between;gap:22px}
+.opening-base p{margin:0;max-width:570px;font-size:clamp(1.02rem,1.44vw,1.29rem);line-height:1.46}
+.opening-base .opening-lead{font-weight:650;margin-bottom:5px}
+.opening-base .text-link{white-space:nowrap}
+.home-page .site-footer{background:transparent}
+.home-context{background:var(--ash-charcoal);color:#fff;border-radius:22px 22px 0 0}
+.context-stage{position:relative;isolation:isolate;display:grid;align-items:center;min-height:min(660px,81svh)}
+.context-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ash-charcoal);border-radius:22px 22px 0 0}
+.context-inner{width:min(1140px,calc(100% - 80px));padding:clamp(62px,9vw,123px) 0}
+.context-inner .eyebrow{color:#ffaf91;margin:0 0 30px}
+.context-inner h2,.home-method h2,.home-client h2,.home-simple h2,.home-credentials h2{font-family:var(--sans);font-weight:400;letter-spacing:-.058em;line-height:1.04;margin:0;text-wrap:balance}
+.context-inner h2{font-size:clamp(2.32rem,4.25vw,4.8rem);line-height:1.18;letter-spacing:-.052em;text-wrap:initial}
+.context-line{display:block}
+.context-line+.context-line{margin-top:.36em}
+.home-method{background:#fff;overflow:hidden}
+.method-layout,.client-layout,.home-credentials{padding-block:clamp(65px,10vw,145px);display:grid;align-items:center;gap:clamp(25px,7vw,100px)}
+.method-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.method-mark{height:clamp(168px,27vw,340px);display:grid;place-items:center}
+.mark-assembly{display:flex;align-items:center;justify-content:center;gap:.15em;font-size:clamp(2.5rem,6.2vw,6rem);color:var(--ash-charcoal);white-space:nowrap}
+.mark-assembly svg{width:1.38em;overflow:visible;display:block;transform-origin:center}
+.mark-ring{stroke-dasharray:114;stroke-dashoffset:0}
+.mark-name{letter-spacing:-.085em;font-weight:400}
+.mark-name strong{font-weight:700}
+.home-method h2,.home-client h2,.home-simple h2,.home-credentials h2{font-size:clamp(2.4rem,4.7vw,5.2rem)}
+.home-method p:not(.eyebrow),.home-client p:not(.eyebrow),.home-simple p:not(.eyebrow),.home-credentials p:not(.eyebrow){margin:19px 0 0;max-width:34rem;font-size:clamp(1.05rem,1.58vw,1.32rem);line-height:1.52}
+.client-layout{border-top:1px solid #bba49a;align-items:end;grid-template-columns:1.22fr 1fr}
+.client-copy{padding-bottom:3px}
+.home-simple{max-width:880px;text-align:center;padding-block:clamp(72px,12vw,168px)}
+.home-simple p:not(.eyebrow){margin-inline:auto}
+.home-simple .text-link,.home-credentials .text-link{margin-top:22px}
+.home-close{background:var(--ash-charcoal);color:#fff}
+.home-credentials{grid-template-columns:1.32fr 1fr;align-items:end}
+.home-credentials .eyebrow{color:#ffaf91}
+.home-credentials .text-link{color:#ffbe9f}
+@media(max-width:760px){
+  .opening{min-height:0;gap:34px;padding:48px 0 37px}
+  .opening h1{font-size:clamp(2.8rem,10vw,4.35rem);line-height:1;text-wrap:initial}
+  .opening h1 br{display:none}
+  .opening-base{display:block}
+  .opening-base .text-link{margin-top:15px}
+  .context-stage{min-height:0}
+  .context-inner{width:calc(100% - 42px);padding-block:58px}
+  .context-inner h2{font-size:clamp(1.84rem,7vw,3.2rem)}
+  .context-line+.context-line{margin-top:.54em}
+  .method-layout,.client-layout,.home-credentials{grid-template-columns:1fr;gap:17px;padding-block:56px}
+  .method-mark{height:125px}
+  .method-layout{padding-top:26px}
+  .client-copy p:not(.eyebrow),.home-credentials p:not(.eyebrow){margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .scroll-story .home-context{background:transparent}
+  .scroll-story .context-stage::before{clip-path:inset(0 calc(4% * (1 - var(--spread,1))) 0 round 22px 22px 0 0)}
+  .scroll-story .context-line{color:color-mix(in srgb,#929292,#fff calc(var(--lit,1) * 100%))}
+  .scroll-story .context-line{position:relative;padding-inline-start:24px}
+  .scroll-story .context-line::before{content:"";position:absolute;inset-inline-start:0;inset-block-start:.18em;width:4px;height:.84em;border-radius:99px;background:var(--ash-coral);opacity:var(--cue,0);transform:scaleY(var(--lit,1));transform-origin:top}
+  @media(max-width:760px){.scroll-story .context-line{padding-inline-start:15px}.scroll-story .context-line::before{width:3px}}
+  .scroll-story .mark-ring{stroke-dashoffset:calc(114 * (1 - var(--mark,1)))}
+  .scroll-story .mark-assembly svg{transform:translateX(calc(1.53em * (1 - var(--mark,1)))) scale(calc(.42 + .58 * var(--mark,1)))}
+  .scroll-story .mark-name{opacity:clamp(0,calc((var(--mark,1) - .5) * 2),1);transform:translateX(calc(-.32em * (1 - var(--mark,1))))}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:950px) and (min-height:690px){
+  .scroll-story .home-context{min-height:139svh;background:var(--ash-charcoal)}
+  .scroll-story .context-stage{position:sticky;top:65px;min-height:calc(100svh - 65px)}
+  .scroll-story .context-stage::before{clip-path:none}
+}
+
+/* Each closing chapter enters as headline and space; detail follows the scroll. */
+#how-we-work{scroll-margin-top:83px}
+.scroll-chapter{position:relative;isolation:isolate}
+.scroll-chapter .chapter-detail{min-width:0;display:flow-root}
+.home-client{background:var(--paper)}
+.home-client::before,.home-close::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+}
+.home-client::before{background:#f8e5dd;border-block-start:1px solid #e9cbbf}
+.home-client .eyebrow{color:var(--accent)}
+.home-close::before{background:var(--ash-charcoal)}
+.client-layout{border-top:0}
+.home-simple{display:grid;align-content:center}
+@media(min-width:761px){
+  .method-layout,.client-layout,.home-credentials,.home-simple{min-height:min(640px,68svh)}
+  .method-layout,.client-layout,.home-credentials{align-items:center}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .scroll-story .scroll-chapter .chapter-detail > *{
+    opacity:var(--detail,1);
+    transform:translate(calc(var(--detail-x,24px) * (1 - var(--detail,1))),calc(var(--detail-y,42px) * (1 - var(--detail,1))));
+  }
+  .scroll-story .scroll-chapter .chapter-detail:focus-within > *{opacity:1;transform:none}
+  .scroll-story .home-client::before,.scroll-story .home-close::before{
+    clip-path:inset(0 calc(5% * (1 - var(--chapter-frame,1))) round calc(20px * (1 - var(--chapter-frame,1))));
+  }
+  .scroll-story .home-close{background:var(--paper)}
+  /* Keep the contrast behind the full text column even while the backdrop expands. */
+  .scroll-story .home-close::before{clip-path:inset(0 calc(2.1% * (1 - var(--chapter-frame,1))) round calc(20px * (1 - var(--chapter-frame,1))))}
+  .scroll-story .home-close .home-credentials{width:min(1160px,calc(100% - 64px))}
+  .scroll-story .home-simple{--detail-x:0px}
+  @media(max-width:760px){
+    .scroll-story .scroll-chapter{--detail-x:0px;--detail-y:24px}
+    .scroll-story .home-client::before{clip-path:inset(0 calc(1.8% * (1 - var(--chapter-frame,1))) round calc(16px * (1 - var(--chapter-frame,1))))}
+    .scroll-story .home-close .home-credentials{width:min(1160px,calc(100% - 38px))}
+  }
+}
