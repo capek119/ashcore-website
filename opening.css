@@ -116,3 +116,7 @@
     .scroll-story .home-close .home-credentials{width:min(1160px,calc(100% - 38px))}
   }
 }
+
+/* Keep the closing chapter readable when shared directly. */
+#where-we-come-from{scroll-margin-top:92px}
+.scroll-story #where-we-come-from:target .chapter-detail>*{opacity:1;transform:none}
