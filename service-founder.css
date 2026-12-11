@@ -1,0 +1,39 @@
+/* Service menu and founder profile: keep the visitor's reading order on every screen. */
+.service-intro{padding-bottom:clamp(26px,5vw,56px)}
+.delivery-wrap{padding-bottom:1rem}
+.delivery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,25px)}
+.delivery-card{border:1px solid var(--line);border-radius:15px;background:#fffdfa;padding:clamp(20px,3.3vw,44px);scroll-margin-top:100px}
+.delivery-card:first-child{border-top:4px solid var(--accent)}
+.delivery-card h2,.sample-next h2{font-size:clamp(1.85rem,3.2vw,3rem);margin:0 0 .65rem;line-height:1.06}
+.delivery-tag{font-size:.875rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#91351f;margin-bottom:.8rem}
+.delivery-output{font-weight:650;font-size:clamp(1.03rem,1.2vw,1.15rem);margin:0 0 .65em}
+.delivery-detail,.legacy-standard{color:var(--muted);margin:0}
+.legacy-standard{margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line)}
+.delivery-process{margin-top:clamp(42px,8vw,98px)}
+.sample-next{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line);padding:clamp(28px,4vw,52px) 0;scroll-margin-top:100px}
+.sample-next p:last-child{margin:0}.sample-next .eyebrow{margin-bottom:.65rem}
+.sample-next a{flex-shrink:0;align-self:center}
+.founder-profile{padding:clamp(36px,6vw,90px) 0;background:#f1e8df;scroll-margin-top:96px}
+.profile-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:clamp(26px,6vw,88px)}
+.profile-image .founder-media{margin:0;display:block;overflow:hidden;border-radius:14px;aspect-ratio:4/4.35;background:#e7ddd1}
+.profile-image .founder-photo{display:block;object-fit:cover;object-position:center 40%;width:100%;height:100%;min-height:0}
+.profile-image-note{color:var(--muted);margin:.7rem 0 0;font-size:.95rem}
+.profile-copy{max-width:66ch}.profile-copy .eyebrow{margin:0 0 .6rem}
+.profile-copy h2{font-size:clamp(2.7rem,5.8vw,5.4rem);line-height:1;margin:0 0 .55rem}
+.profile-credential{font-weight:700;color:#87341f;margin:0 0 1.3rem}
+.profile-close{font-weight:650}
+.profile-details{border-top:1px solid #cbb8aa;margin-top:1.3rem;padding-top:.9rem}
+.profile-details summary{font-weight:700;cursor:pointer;color:#87341f}
+.profile-details ol{list-style:none;padding:0;margin:1.15rem 0 0}
+.profile-role+ .profile-role{border-top:1px solid #cbb8aa;padding-top:.75rem}
+.profile-role h3{font-size:1.04rem;margin:0 0 .2rem}
+.profile-role p{margin:0 0 .75rem;color:var(--muted)}
+.page-sample #monthly-example{margin:28px 0}
+@media(max-width:830px){.profile-grid{grid-template-columns:1fr}.profile-image{max-width:460px}.profile-image .founder-media{aspect-ratio:4/3}.founder-profile,.delivery-card,.sample-next{scroll-margin-top:110px}}
+@media(max-width:650px){.delivery-grid{grid-template-columns:1fr}.sample-next{display:block}.sample-next a{margin-top:1rem}}
+.page-services .service-intro{padding-top:clamp(34px,5.6vw,76px);padding-bottom:clamp(24px,3vw,40px)}
+.page-services .service-intro h1{font-size:clamp(2.5rem,5.8vw,5rem);margin-bottom:.35em}
+.page-services .service-intro .lede{margin-bottom:0;max-width:54ch;font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.delivery-card h2{font-size:clamp(1.72rem,2.7vw,2.62rem)}
+@media(min-width:1100px){.delivery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.delivery-card{padding:clamp(23px,2.1vw,32px)}}
+.profile-image .founder-media::after{display:none}

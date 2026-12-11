@@ -46,7 +46,7 @@
  if(!locale) return;
  function syncLocale(){
   const id=location.hash.slice(1);
-  locale.hash=/^(monthly|monthly-example|catch-up|year-end|process|our-story)$/.test(id) && document.getElementById(id) ? id : '';
+  locale.hash=/^(monthly|monthly-example|catch-up|year-end|statements|assets|tax|process|our-story|meet-the-founder)$/.test(id) && document.getElementById(id) ? id : '';
  }
  addEventListener('hashchange',syncLocale);
  syncLocale();

@@ -1,0 +1,31 @@
+.page-services .service-intro-compact{padding-block:clamp(27px,5vw,65px) clamp(24px,3.5vw,44px)}
+.page-services .service-intro-compact .eyebrow{margin-bottom:.6rem}
+.page-services .service-intro-compact h1{font-size:clamp(2.4rem,5.3vw,4.7rem);line-height:1.02;margin-bottom:.16em}
+.page-services .service-intro-compact .lede{margin-top:0}
+.service-sheets{display:flex;flex-direction:column;gap:clamp(27px,5vw,70px)}
+.service-sheet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(22px,5vw,74px);min-height:clamp(330px,49svh,485px);padding:clamp(25px,5.35vw,69px);border:1px solid #e8d8ce;border-radius:18px;background:#fff;scroll-margin-top:114px;min-width:0}
+.service-sheet:nth-child(even){background:#fff5ee}
+.service-sheet h2{font-size:clamp(2.4rem,4.6vw,4.4rem);line-height:1;letter-spacing:-.048em;margin:0 0 .29em;text-wrap:balance}
+.service-description{margin:0;max-width:32ch;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.4}
+.service-card-content{min-width:0}
+.service-sheet ul{margin:0;padding:0;list-style:none}
+.service-sheet li{display:grid;grid-template-columns:.36rem 1fr;gap:.8rem;align-items:baseline;font-size:clamp(1rem,1.45vw,1.12rem);line-height:1.33;padding:.53rem 0;border-bottom:1px solid #e9dad0}
+.service-sheet li:first-child{border-top:1px solid #e9dad0}
+.service-sheet li::before{content:"";width:.36rem;height:.36rem;background:var(--accent);border-radius:50%;transform:translateY(-.13em)}
+.service-note,.service-framework{margin:.78rem 0 0;color:var(--muted);font-size:.93rem;line-height:1.37}
+.service-framework summary{cursor:pointer;color:#84351f;font-weight:700}
+.service-framework p{margin:.44rem 0 0}
+.sample-button-row{display:flex;justify-content:flex-end;margin-top:18px;scroll-margin-top:112px}
+.sample-button-row .button{background:transparent;color:#84351f;border:1px solid #b6806e}
+.sample-button-row .button:hover{background:#efe1d7;border-color:#84351f}
+@media(max-width:730px){
+ .service-sheet{grid-template-columns:minmax(0,1fr);min-height:0;align-items:start;gap:18px}
+ .service-sheet h2{font-size:clamp(2rem,7vw,2.65rem)}
+ .sample-button-row{justify-content:flex-start}
+}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  .service-sheet:not(:first-child) .service-card-content{animation:ash-items-in linear both;animation-timeline:view();animation-range:entry 4% entry 72%}
+ }
+}
+@keyframes ash-items-in{from{transform:translateY(7px);opacity:.92}to{transform:none;opacity:1}}
